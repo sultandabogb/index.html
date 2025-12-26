@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teen Patti Spin</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle,#0c8f87,#033a36);
+    color:white;
+    text-align:center;
+}
+
+/* SPLASH */
+#splash{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:radial-gradient(circle,#0c8f87,#033a36);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+#progress{
+    width:70%;
+    height:12px;
+    background:#055;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:30px;
+}
+#bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#00ffcc,#00aa88);
+    animation:load 3s linear forwards;
+}
+@keyframes load{to{width:100%}}
+
+h1{
+    font-size:42px;
+    color:#ffd700;
+    text-shadow:0 0 10px #000;
+}
+
+/* GAME */
+#game{
+    display:none;
+    padding-top:20px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:20px;
+}
+
+.card{
+    width:80px;
+    height:120px;
+    background:white;
+    color:black;
+    font-size:32px;
+    font-weight:bold;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    margin:10px;
+    cursor:pointer;
+    background:linear-gradient(#ffd700,#caa000);
+}
+
+#wheel{
+    font-size:90px;
+    margin:10px;
+    transition:transform 2s ease-out;
+}
+
+.coins{
+    font-size:22px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <h1>TEEN PATTI<br>SPIN</h1>
+    <div id="progress"><div id="bar"></div></div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game">
+    <div class="coins">Coins: <span id="coins">1000</span></div>
+
+    <div class="cards">
+        <div class="card" id="c1">🂠</div>
+        <div class="card" id="c2">🂠</div>
+        <div class="card" id="c3">🂠</div>
+    </div>
+
+    <button onclick="deal()">DEAL CARDS</button>
+
+    <div id="wheel">🎡</div>
+    <button onclick="spin()">SPIN</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+/* SPLASH */
+setTimeout(()=>{
+    document.getElementById("splash").style.display="none";
+    document.getElementById("game").style.display="block";
+},3000);
+
+/* GAME LOGIC */
+let coins=1000;
+const cards=["A","K","Q","J","10","9","8"];
+
+function rand(max){return Math.floor(Math.random()*max);}
+
+function deal(){
+    c1.innerText=cards[rand(cards.length)];
+    c2.innerText=cards[rand(cards.length)];
+    c3.innerText=cards[rand(cards.length)];
+    msg.innerText="Cards Dealt!";
+}
+
+function spin(){
+    let wheel=document.getElementById("wheel");
+    wheel.style.transform="rotate("+(720+rand(360))+"deg)";
+
+    let rewards=[0,50,100,200,500];
+    let win=rewards[rand(rewards.length)];
+    coins+=win;
+    document.getElementById("coins").innerText=coins;
+
+    setTimeout(()=>{
+        msg.innerText= win===0 ? "Better Luck Next Time!" : "You Won "+win+" Coins!";
+    },2000);
+}
+</script>
+
+</body>
+</html>
